@@ -16,11 +16,12 @@ class ProductRequest extends FormRequest
     {
         return [
             'name'            => 'required|string|max:255|min:3',
+            'description'     => 'required|string|max:255|min:10',
             'type'            => 'required|string|max:255|min:3',
             'portions'        => 'required|string|max:255|min:1',
             'creation_date'   => 'required|date',
             'expiration_date' => 'required|date',
-            'Recipe_id'       => 'required'
+            'recipe_id'       => 'required'
         ];
     }
 
@@ -31,6 +32,10 @@ class ProductRequest extends FormRequest
             'name.string'               => 'El nombre debe ser una cadena de texto.',
             'name.max'                  => 'El nombre no debe exceder 255 caracteres.',
             'name.min'                  => 'El nombre debe tener al menos 3 caracteres.',
+            'description.required'      => 'La descripción es obligatoria.',
+            'description.string'        => 'La descripción debe ser una cadena de texto.',
+            'description.max'           => 'La descripción no debe exceder 255 caracteres.',
+            'description.min'           => 'La descripción debe tener al menos 10 caracteres.',
             'type.required'             => 'El tipo es obligatorio.',
             'type.string'               => 'El tipo debe ser una cadena de texto.',
             'type.max'                  => 'El tipo no debe exceder 255 caracteres.',
@@ -43,7 +48,7 @@ class ProductRequest extends FormRequest
             'creation_date.date'        => 'La fecha de creación debe ser una fecha válida.',
             'expiration_date.required'  => 'La fecha de expiración es obligatoria.',
             'expiration_date.date'      => 'La fecha de expiración debe ser una fecha válida.',
-            'Recipe_id.required'        => 'La receta es obligatoria.'
+            'recipe_id.required'        => 'La receta es obligatoria.'
         ];
     }
 }

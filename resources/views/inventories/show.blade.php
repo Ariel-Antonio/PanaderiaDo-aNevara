@@ -12,7 +12,7 @@
                         </h3>
                     </div>
                     <div class="col-4 text-right">
-                        <a href="{{ route('inventaries.index') }}" class="btn btn-sm btn-primary">
+                        <a href="{{ route('inventories.index') }}" class="btn btn-sm btn-primary">
                             <i class="fas fa list"></i> Volver
                         </a>
                     </div>
@@ -29,7 +29,7 @@
                                 <label for="name" class="form-control-label">
                                     <i class="fas fa-user">nombre</i>
                                 </label>
-                                <p>{{ $inventory->name }}</p>
+                                <p>{{ $inventories->name }}</p>
                             </div>
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                                 <label for="description" class="form-control-label">
                                     <i class="fas fa-user">descripcion</i>
                                 </label>
-                                <p>{{ $inventory->description }}</p>
+                                <p>{{ $inventories->description }}</p>
                             </div>
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                                 <label for="purchase_date" class="form-control-label">
                                     <i class="fas fa-user">fecha de compra</i>
                                 </label>
-                                <p>{{ $inventory->purchase_date }}</p>
+                                <p>{{ $inventories->purchase_date }}</p>
                             </div>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                                 <label for="datetime" class="form-control-label">
                                     <i class="fas fa-user">fecha y hora</i>
                                 </label>
-                                <p>{{ $inventory->datetime }}</p>
+                                <p>{{ $inventories->datetime }}</p>
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                                 <label for="semester" class="form-control-label">
                                     <i class="fas fa-user">Cantidad</i>
                                 </label>
-                                <p>{{ $inventory->amount }}</p>
+                                <p>{{ $inventories->amount }}</p>
                             </div>
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                                 <label class="form-control-label" for=name>
                                     <i class="fas fa-user-graduate">Materia prima</i>
                                 </label>
-                                <p>{{ $inventory->raw_material->name}}</p>
+                                <p>{{ $inventories->raw_material->name}}</p>
                             </div>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                                 <label class="form-control-label" for=name>
                                     <i class="fas fa-user-graduate">Product</i>
                                 </label>
-                                <p>{{ $inventory->product->name}}</p>
+                                <p>{{ $inventories->product->name}}</p>
                             </div>
                         </div>
                     </div>
@@ -110,7 +110,7 @@
                                 <label class="form-control-label" for=name>
                                     <i class="fas fa-user-graduate">Proveedor</i>
                                 </label>
-                                <p>{{ $inventory->product->name}}</p>
+                                <p>{{ $inventories->supplier->name}}</p>
                             </div>
                         </div>
                     </div>
@@ -123,7 +123,7 @@
                                 <label class="form-control-label" for=name>
                                     <i class="fas fa-user-graduate">responsable</i>
                                 </label>
-                                <p>{{ $inventory->responsible->name}}</p>
+                                <p>{{ $inventories->responsible->name}}</p>
                             </div>
                         </div>
                     </div>
@@ -131,10 +131,10 @@
                   <div class="row">
                      <div class="col-lg-12">
                           <div class="form-group">
-                              <label class="form-control-label" for=career>
+                              <label class="form-control-label" for=inventories>
                           <i class="fas fa-user-graduate">Fecha</i>
                          </label>
-                                <p>{{ $inventory->created_at->format('d-m-y')}}</p>
+                                <p>{{ $inventories->created_at->format('d-m-y')}}</p>
                             </div>
                         </div>
                     </div>

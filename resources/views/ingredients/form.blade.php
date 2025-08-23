@@ -67,9 +67,8 @@
     
     <div class= "col-lg-6">
         <div class="form-group">
-            <label class= "form-control-label" for=responsible_id>
+            <label class= "form-control-label" for=raw_material_id>
                 <i class = "fas fa-user-graduate"></i> Seleccionar Materia Prima
-
                      </label>
                      <select name="raw_material_id" id="raw_material_id" class="form-control form-control-alternative">
                         <option disable selected->Seleccionar materia prima</option>
@@ -77,6 +76,24 @@
                         <option value=" {{ $raw_material->id }}"
                         {{ old('raw_material_id', $ingredients->raw_material_id ?? '')== $raw_material->id ? 'selected' : ""}}>
                         {{ $raw_material->name}}
+                  </option>
+                @endforeach
+           </select>
+           </div>
+        </div>
+
+
+     <div class= "col-lg-6">
+        <div class="form-group">
+            <label class= "form-control-label" for=supplier_id>
+                <i class = "fas fa-user-graduate"></i> Seleccionar Proveedor
+                     </label>
+                     <select name="supplier_id" id="supplier_id" class="form-control form-control-alternative">
+                        <option disable selected->Seleccionar Proveedor</option>
+                        @foreach ($suppliers as $supplier)
+                        <option value=" {{ $supplier->id }}"
+                        {{ old('supplier_id', $ingredients->supplier_id ?? '')== $raw_material->id ? 'selected' : ""}}>
+                        {{ $supplier->name}}
                   </option>
                 @endforeach
            </select>

@@ -92,6 +92,17 @@
                         </div>
                     </div>
 
+                     <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="form-control-label" for=name>
+                                    <i class="fas fa-user-graduate">Proveedor</i>
+                                </label>
+                                <p>{{ $ingredients->supplier->name}}</p>
+                            </div>
+                        </div>
+                    </div>
+
                   <div class="row">
                      <div class="col-lg-12">
                           <div class="form-group">

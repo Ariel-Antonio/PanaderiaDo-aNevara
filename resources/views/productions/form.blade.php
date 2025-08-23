@@ -31,7 +31,7 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label class="form-control-label" for="datetime">Fecha y hora </label>
-                <input type="text" id="datetime" name="datetime" class="form-control form-control-alternative"
+                <input type="date" id="datetime" name="datetime" class="form-control form-control-alternative"
                 placeholder="Fecha y hora"
                 value="{{ old('datetime', $productions->datetime)}}">
                  </select>
@@ -61,10 +61,10 @@
 
     <div class= "col-lg-6">
         <div class="form-group">
-            <label class= "form-control-label" for=subject_id>
+            <label class= "form-control-label" for=product_id>
                 <i class = "fas fa-user-graduate"></i> Seleccionar producto
                      </label>
-                     <select name="responsible_id" id="responsible_id" class="form-control form-control-alternative">
+                     <select name="product_id" id="product_id" class="form-control form-control-alternative">
                         <option disable selected->Seleccionar producto</option>
                         @foreach ($products as $product)
                         <option value=" {{ $product->id }}"

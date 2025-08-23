@@ -8,6 +8,9 @@
                 <div class="card-header border-0">
                     <div class="d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Produccion</h3>
+                        <a href="{{ route('productions.export') }}" class="btn btn-success me-2">
+                        <i class="fas fa-file-excel me-1"></i>exportar Excel
+                        </a>
                         <a href="{{ route('productions.create') }}" class="btn btn-primary">
                             <i class="fas fa-plus">Agregar Produccion</i>
                         </a>
@@ -31,7 +34,6 @@
                             @foreach ($productions as $production)
                                 <tr>
                                     <td>{{ $production->name }}</td>
-                                    <td>{{ $production->type }}</td>
                                     <td>{{ $production->quanty_produced }}</td>
                                     <td>{{ $production->datetime }}</td>
                                     <span class= "badge badge-pill badge-primary">{{$production->id}}</span>

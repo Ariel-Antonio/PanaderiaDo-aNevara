@@ -18,9 +18,14 @@ class Ingredient extends Model
         'unit_measurement',
         'amount',
         'raw_material_id',
+        'supplier_id'
     ];
     public function raw_material()
     {
         return $this->belongsTo(RawMaterial::class, 'raw_material_id');
+    }
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 }

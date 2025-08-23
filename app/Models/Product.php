@@ -13,6 +13,8 @@ class Product extends Model
 
     protected $fillable = [
         'name',
+        'description',
+        'categories',
         'type',
         'portions',
         'creation_date',

@@ -17,7 +17,7 @@
         </div>
         
         <div class = "card-body container-fluid">
-            <form action= "{{ route("inventories.update", $inventory->id) }}" method="POST">
+            <form action= "{{ route("inventories.update", $inventories->id) }}" method="POST">
              @csrf
 
              @method('PUT')

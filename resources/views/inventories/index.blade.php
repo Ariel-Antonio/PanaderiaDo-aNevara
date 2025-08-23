@@ -8,6 +8,9 @@
                 <div class="card-header border-0">
                     <div class="d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">inventario</h3>
+                        <a href="{{ route('inventories.export') }}" class="btn btn-success me-2">
+                        <i class="fas fa-file-excel me-1"></i>exportar Excel
+                        </a>
                         <a href="{{ route('inventories.create') }}" class="btn btn-primary">
                             <i class="fas fa-plus">Nuevo inventario</i>
                         </a>
@@ -41,7 +44,7 @@
                                     <td>{{ $inventory->datetime }}</td>
                                     <td>{{ $inventory->type }}</td>
                                     <td>{{ $inventory->amount }}</td>
-                                    <span class= "badge badge-pill badge-primary">{{$note->id}}</span>
+                                    <span class= "badge badge-pill badge-primary">{{$inventory->id}}</span>
                                     <td>
                                     {{$inventory->raw_material->name}}
                                     </td>

@@ -8,7 +8,7 @@ use App\Models\RawMaterial;
 use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\Responsible;
-use App\Http\Requests\InventaryRequest;
+use App\Http\Requests\InventoryRequest;
 use App\Exports\InventoriesExport;
 use Maatwebsite\Excel\Facades\Excel;
 class InventoryController extends Controller
@@ -18,7 +18,7 @@ class InventoryController extends Controller
      */
     public function index()
     {
-        $inventory = Inventory::with('inventory', 'raw_material', 'product', 'supplier', 'responsible')->paginate(10);
+        $inventories = Inventory::with('raw_material', 'product', 'supplier', 'responsible')->paginate(10);
         return view('inventories.index', compact('inventories'));
     }
 
@@ -27,12 +27,12 @@ class InventoryController extends Controller
      */
     public function create()
     {
-        $inventory = new Inventory();
+        $inventories = new Inventory();
         $raw_materials = RawMaterial::all();
         $products = Product::all();
         $suppliers = Supplier::all();
         $responsibles = Responsible::all();
-        return view('inventories.create', compact('inventory', 'raw_materials', 'products', 'suppliers', 'responsibles'));
+        return view('inventories.create', compact('inventories', 'raw_materials', 'products', 'suppliers', 'responsibles'));
     }
 
     /**
@@ -49,7 +49,7 @@ class InventoryController extends Controller
      */
     public function show(int $id)
     {
-        $inventory = Inventory::find($id);
+        $inventories = Inventory::find($id);
         $raw_materials = RawMaterial::all();
         $products = Product::all();
         $suppliers = Supplier::all();
@@ -62,7 +62,7 @@ class InventoryController extends Controller
      */
     public function edit(int $id)
     {
-        $inventory = Inventory::find($id);
+        $inventories = Inventory::find($id);
         $raw_materials = RawMaterial::all();
         $products = Product::all();
         $suppliers = Supplier::all();
@@ -75,8 +75,8 @@ class InventoryController extends Controller
      */
     public function update(InventoryRequest $request, string $id)
     {
-        $inventory = Inventory::find($id);
-        $inventory->update($request->all());
+        $inventories = Inventory::find($id);
+        $inventories->update($request->all());
         return redirect()->route('inventories.index')->with('updated', 'Inventario actualizado con éxito.');
     }
 
@@ -85,8 +85,13 @@ class InventoryController extends Controller
      */
     public function destroy(int $id)
     {
-        $inventory = Inventary::find($id);
-        $inventory->delete();
+        $inventories = Inventory::find($id);
+        $inventories->delete();
         return redirect()->route('inventories.index')->with('deleted', 'Inventario eliminado con éxito.');
     }
+    public function export()
+    {
+        return Excel::download(new InventoriesExport, 'inventories.xlsx');
+    }   
+    
 }

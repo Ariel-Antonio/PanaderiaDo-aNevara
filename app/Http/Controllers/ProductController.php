@@ -15,7 +15,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::with('product', 'recipe')->paginate(10);
+        $products = Product::with('recipe')->paginate(10);
         return view ('products.index', compact('products'));
     }
 
@@ -76,5 +76,9 @@ class ProductController extends Controller
         $products = Product::find($id);
         $products->delete();
         return redirect()->route('products.index')->with('deleted', 'producto eliminada con éxito.');
+    }
+    public function export()
+    {
+        return Excel::download(new Products, 'products.xlsx');
     }
 }

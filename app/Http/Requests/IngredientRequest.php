@@ -20,7 +20,8 @@ class IngredientRequest extends FormRequest
             'Categories'        => 'required|string|max:255|min:3',
             'unit_measurement'  => 'required|string|max:100|min:1',
             'amount'           => 'required|integer|min:1',
-            'raw_material_id'   => 'required'
+            'raw_material_id'   => 'required',
+            'supplier_id'      => 'required'
         ];
     }
 
@@ -43,7 +44,8 @@ class IngredientRequest extends FormRequest
             'amount.required'           => 'La cantidad es obligatoria.',
             'amount.integer'            => 'La cantidad debe ser un número entero.',
             'amount.min'                => 'La cantidad debe ser al menos 1.',
-            'raw_material_id.required'  => 'El material prima es obligatorio.'
+            'raw_material_id.required'  => 'El material prima es obligatorio.',
+            'supplier_id.required'      => 'El proveedor es obligatorio.'
         ];
     }
 }

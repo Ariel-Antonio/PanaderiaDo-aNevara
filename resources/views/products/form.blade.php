@@ -12,13 +12,24 @@
         </div>
     </div>
 
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label class="form-control-label" for="description">Descripcion</label>
+                <input type="text" id="description" name="description" class="form-control form-control-alternative"
+                placeholder="Descripcion"
+                value="{{ old('description', $products->description)}}">
+                 </select>
+            </div>
+        </div>
+    </div>
 
      <div class="row">
         <div class="col-lg-6">
             <div class="form-group"> 
-                <label for="type">Producto</label>
+                <label for="type">Tipo</label>
                 <select name="type" id="type" class="form-control">
-                    <option value="" disabled>Seleccionar año</option>
+                    <option value="" disabled>Seleccionar Tipo</option>
                     <option value="Pasteles" {{ old('type', $products->type ?? '') == 'Pasteles' ? 'selected' : '' }}>Pasteles</option>
                     <option value="Galletas" {{ old('type', $products->type ?? '') == 'Galletas' ? 'selected' : '' }}>Galletas</option>
                     <option value="Pan Dulce" {{ old('type', $products->type ?? '') == 'Pan Dulce' ? 'selected' : '' }}>Pan Dulces</option>
@@ -71,11 +82,11 @@
     <div class= "col-lg-6">
         <div class="form-group">
             <label class= "form-control-label" for=subject_id>
-                <i class = "fas fa-user-graduate"></i> Seleccionar Materia
+                <i class = "fas fa-user-graduate"></i> Seleccionar Receta
 
                      </label>
                      <select name="recipe_id" id="recipe_id" class="form-control form-control-alternative">
-                        <option disable selected->Seleccionar materia prima</option>
+                        <option disable selected->Seleccionar Receta</option>
                         @foreach ($recipes as $recipe)
                         <option value=" {{ $recipe->id }}"
                         {{ old('recipe_id', $products->recipe_id ?? '')== $recipe->id ? 'selected' : ""}}>

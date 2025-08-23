@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Ingredient;
 use App\Http\Requests\IngredientRequest;
 use App\Models\RawMaterial;
+use App\Models\Supplier;
 use app\Exports\IngredientsExport;
 use Maatwebsite\Excel\Facades\Excel;
 class IngredientController extends Controller
@@ -26,7 +27,8 @@ class IngredientController extends Controller
     {
         $ingredients = new Ingredient();
         $raw_materials = RawMaterial::all();
-        return view('ingredients.create', compact('ingredients', 'raw_materials'));
+        $suppliers = Supplier::all();
+        return view('ingredients.create', compact('ingredients', 'raw_materials', 'suppliers'));
     }
 
     /**
@@ -45,7 +47,8 @@ class IngredientController extends Controller
     {
         $ingredients = Ingredient::find($id);
         $raw_materials = RawMaterial::all();
-        return view('raw_materials.show', compact('ingredients', 'raw_materials'));
+        $suppliers = Supplier::all();
+        return view('ingredients.show', compact('ingredients', 'raw_materials', 'suppliers'));
     }
 
     /**
@@ -55,7 +58,8 @@ class IngredientController extends Controller
     {
        $ingredients = Ingredient::find($id);
        $raw_materials = RawMaterial::all();
-       return view ('ingredients.edit', compact('ingredients', 'raw_materials'));
+        $suppliers = Supplier::all();
+       return view ('ingredients.edit', compact('ingredients', 'raw_materials', 'suppliers'));
     }
 
     /**
@@ -76,5 +80,9 @@ class IngredientController extends Controller
         $ingredients = Ingredient::find($id);
         $ingredients->delete();
         return redirect()->route('ingredients.index')->with('deleted', 'Ingrediente eliminada con éxito.');
+    }
+    public function export()
+    {
+        return Excel::download(new Ingredient, 'ingredients.xlsx');
     }
 }

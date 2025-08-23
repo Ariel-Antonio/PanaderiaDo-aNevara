@@ -4,6 +4,7 @@ namespace App\Exports;
 
 use App\Models\Inventary;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class Inventaries implements FromCollection
 {

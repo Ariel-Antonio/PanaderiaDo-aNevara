@@ -27,6 +27,7 @@
                                 <th scope="col">unidad de medida</th>
                                 <th scope="col">cantidad</th>
                                 <th scope="col">materia prima</th>
+                                <th scope="col">proveedor</th>
                                 <th scope="col">Acciones</th>
 
                             </tr>
@@ -43,6 +44,8 @@
                                     <td>
                                     {{$ingredient->raw_material->name}}
                                     </td>
+                                    <td>
+                                    {{$ingredient->supplier->name}}
                                     <td style="white-space: nowrap; display: flex; align-items: center;">
                                         <a href="{{ route('ingredients.show', $ingredient->id) }}"
                                             class="btn btn-primary btn-sm" style="margin-right: 5px;">

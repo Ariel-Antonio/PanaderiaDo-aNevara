@@ -4,6 +4,7 @@ namespace App\Exports;
 
 use App\Models\Ingredient;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class Ingredients implements FromCollection
 {

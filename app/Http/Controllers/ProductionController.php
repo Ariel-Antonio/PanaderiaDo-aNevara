@@ -16,7 +16,7 @@ class ProductionController extends Controller
      */
     public function index()
     {
-        $productions = Production::with('production', 'responsible', 'product')->paginate(10);
+        $productions = Production::with('responsible', 'product')->paginate(10);
         return view ('productions.index', compact('productions'));
     }
 
@@ -45,9 +45,9 @@ class ProductionController extends Controller
      */
     public function show(int $id)
     {
-        $productions = Product::find($id);
+        $productions = Production::find($id);
         $responsibles = Responsible::all();
-        $product = Product::all();
+        $products = Product::all();
         return view('productions.show', compact('productions', 'responsibles', 'products'));
     }
 
@@ -58,7 +58,7 @@ class ProductionController extends Controller
     {
        $productions = Production::find($id);
        $responsibles = Responsible::all();
-       $product = Product::all();
+       $products = Product::all();
        return view ('productions.edit', compact('productions', 'responsibles', 'products'));
     }
 
@@ -79,6 +79,10 @@ class ProductionController extends Controller
     {
         $productions = Production::find($id);
         $productions->delete();
-        return redirect()->route('production.index')->with('deleted', 'producccion eliminada con éxito.');
+        return redirect()->route('productions.index')->with('deleted', 'producccion eliminada con éxito.');
+    }
+    public function export()
+    {
+        return Excel::download(new ProductionsExport, 'productions.xlsx');
     }
 }
