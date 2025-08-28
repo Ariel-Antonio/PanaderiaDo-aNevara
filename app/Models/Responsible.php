@@ -16,6 +16,7 @@ class Responsible extends Model
         'identification_card',
         'telephone',
         'age',
+        'gender',
         'date_birth',
         'email',
         'marital_status',

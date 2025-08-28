@@ -1,12 +1,12 @@
 @extends('layouts.panel')
-@section('title', 'proveedores')
+@section('title', 'Proveedores')
 @section('content')
 <div class= "row">
     <div class= "col">
         <div class= "card shadow">
             <div class="card-header border-0">
                 <div class= "d-flex justify-content-between align-itmes-center">
-                    <h3 class="mb-0">proveedores</h3>
+                    <h3 class="mb-0">Proveedores</h3>
                     <a href="{{ route('suppliers.export') }}" class="btn btn-success me-2">
                      <i class="fas fa-file-excel me-1"></i>exportar Excel
                     </a>
@@ -25,6 +25,7 @@
                         <th scope="col">cedula</th>
                         <th scope="col">telefono</th>
                         <th scope="col">fecha de nacimiento</th>
+                        <th scope="col">genero</th>
                         <th scope="col">edad</th>
                         <th scope="col">email</th>
                         <th scope="col">estado civil</th>
@@ -39,6 +40,7 @@
                                     <td>{{ $supplier->identification_card }}</td>
                                     <td>{{ $supplier->telephone }}</td>
                                     <td>{{ $supplier->date_birth }}</td>
+                                    <td>{{ $supplier->gender }}</td>
                                     <td>{{ $supplier->age }}</td>
                                     <td>{{ $supplier->email }}</td>
                                     <td>{{ $supplier->marital_status }}</td>

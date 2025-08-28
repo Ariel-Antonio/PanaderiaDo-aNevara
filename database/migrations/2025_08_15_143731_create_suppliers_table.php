@@ -16,10 +16,11 @@ return new class extends Migration
                 $table->string('name');
                 $table->string('identification_card',20)->unique();
                 $table->string('telephone',15)->unique();
+                $table->string('gender',45);
                 $table->date('date_birth');
                 $table->string('age',3);
                 $table->string('email')->unique();
-                $table->string('marital_status',);
+                $table->string('marital_status',45);
                 $table->text('address');
 
             $table->timestamps();

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->increments('id');
             $table->string('name');
             $table->string('description');
-            $table->date('purchase_date');
+            $table->date('verification_date');
             $table->date('datetime');
             $table->string('type');
             $table->integer('amount');

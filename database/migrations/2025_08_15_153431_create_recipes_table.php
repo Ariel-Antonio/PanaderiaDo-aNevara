@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('categories');
             $table->decimal('price', 8, 2);
             $table->string('unit_measurement');
+            $table->time('preparation_time');
             $table->timestamps();
         });
     }

@@ -92,7 +92,7 @@
                         <option disable selected->Seleccionar Proveedor</option>
                         @foreach ($suppliers as $supplier)
                         <option value=" {{ $supplier->id }}"
-                        {{ old('supplier_id', $ingredients->supplier_id ?? '')== $raw_material->id ? 'selected' : ""}}>
+                        {{ old('supplier_id', $ingredients->supplier_id ?? '')== $supplier->id ? 'selected' : ""}}>
                         {{ $supplier->name}}
                   </option>
                 @endforeach

@@ -19,6 +19,7 @@ class Suppliers implements FromCollection
             'telephone',
             'age',
             'date_birth',
+            'gender',
             'email',
             'marital_status',
             'address'

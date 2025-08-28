@@ -91,7 +91,7 @@ class InventoryController extends Controller
     }
     public function export()
     {
-        return Excel::download(new InventoriesExport, 'inventories.xlsx');
+        return Excel::download(new Inventories, 'inventories.xlsx');
     }   
     
 }

@@ -51,6 +51,18 @@
         </div>
     </div>
 
+     <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group"> 
+                <label for="gender">Tipo</label>
+                <select name="gender" id="gender" class="form-control">
+                    <option value="" disabled>Seleccionar Tipo</option>
+                    <option value="Masculino" {{ old('gender', $responsibles->gender ?? '') == 'Masculino' ? 'selected' : '' }}>Masculino</option>
+                    <option value="Femenino" {{ old('gender', $responsibles->gender ?? '') == 'Femenino' ? 'selected' : '' }}>Femenino</option>
+                </select>
+            </div>
+        </div>
+    </div>
 
      <div class="row">
         <div class="col-lg-6">
